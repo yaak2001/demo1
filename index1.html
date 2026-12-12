@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1Stone show: soccer, social life, and the people in both</title>
+<meta name="claude:search" content="Website for 1Stone show, a weekly podcast of conversations and interviews about soccer and social life. Visitors browse and filter episodes, read about the show and its hosts, find listening platforms, and send a guest pitch by email. Green pitch-line look, like a football pitch drawn in chalk.">
+<meta name="description" content="A podcast of conversations and interviews about soccer and social life.">
+<meta name="theme-color" content="#143F28">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="1Stone show">
+<meta property="og:title" content="1Stone show: soccer, social life, and the people in both">
+<meta property="og:description" content="Weekly conversations about soccer, social life, cultures and music.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"PodcastSeries","name":"1Stone show","description":"Conversations and interviews about soccer and social life.","genre":["Sports","Society & Culture"],"inLanguage":"en"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F5EE; --surface:#FFFFFF; --ink:#12281C; --muted:#4A5E52;
+  --pitch:#1E5C3A; --pitch-deep:#143F28; --chalk:#F4F8F1; --flood:#FFD23F; --line:#CBD8CC;
+  --head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Newsreader",Georgia,"Times New Roman",serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0E1A13;--surface:#16271D;--ink:#E9F1EA;--muted:#A3B8A9;--pitch:#2C7A4F;--pitch-deep:#0A130E;--line:#2B4034}
+}
+:root[data-theme="dark"]{--bg:#0E1A13;--surface:#16271D;--ink:#E9F1EA;--muted:#A3B8A9;--pitch:#2C7A4F;--pitch-deep:#0A130E;--line:#2B4034}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.15rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--flood);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.02em;margin-bottom:1.5rem}
+h3{font-size:1.25rem;font-weight:600}
+p{margin:0 0 1rem;max-width:62ch}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--pitch-deep);color:var(--chalk);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px;flex-wrap:wrap}
+.mark{font:800 1.3rem var(--head);text-decoration:none;letter-spacing:-.01em}
+nav{display:flex;gap:.25rem;flex-wrap:wrap}
+nav a{font:600 .95rem var(--head);text-decoration:none;padding:.5rem .8rem;border-radius:99px}
+nav a:hover{background:rgba(255,255,255,.12)}
+
+/* hero */
+.hero{position:relative;background:var(--pitch);color:var(--chalk);overflow:hidden;padding:clamp(3rem,8vw,6rem) 0}
+.hero svg.lines{position:absolute;inset:0;width:100%;height:100%;opacity:.28;pointer-events:none}
+.hero .wrap{position:relative;display:grid;gap:3rem;grid-template-columns:1.2fr .8fr;align-items:center}
+.hero h1{font-size:clamp(3rem,10vw,6.5rem);font-weight:800;letter-spacing:-.04em}
+.lede{font-size:1.35rem;margin:1.25rem 0 2rem;max-width:34ch}
+.actions{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;font:600 1rem var(--head);text-decoration:none;padding:.8rem 1.4rem;border-radius:99px;border:2px solid currentColor;cursor:pointer;background:transparent;color:inherit}
+.btn:hover{background:rgba(255,255,255,.14)}
+.btn.primary{background:var(--flood);border-color:var(--flood);color:#1a2a10}
+.btn.primary:hover{background:#ffe07a}
+.circle{justify-self:center;width:min(78vw,340px);aspect-ratio:1;border-radius:50%;border:4px solid var(--chalk);display:grid;place-items:center;text-align:center;text-decoration:none;position:relative;padding:2.2rem;transition:background .2s}
+.circle::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:4px solid var(--flood);clip-path:inset(0 0 50% 0);}
+.circle:hover{background:rgba(255,255,255,.1)}
+.circle .tri{display:block;width:0;height:0;margin:0 auto .9rem;border-left:34px solid var(--flood);border-top:21px solid transparent;border-bottom:21px solid transparent}
+.circle b{font:800 1.5rem/1.1 var(--head);display:block}
+.circle small{display:block;margin-top:.5rem;font-size:1rem;opacity:.85}
+
+section{padding:clamp(3rem,7vw,5rem) 0}
+.sub{color:var(--muted)}
+
+/* episodes */
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.chip{font:600 .95rem var(--head);padding:.5rem 1rem;border-radius:99px;border:2px solid var(--pitch);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--pitch);color:var(--chalk)}
+.episodes{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.ep{border-bottom:1px solid var(--line)}
+.ep details summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:1.2rem 0}
+.ep summary::-webkit-details-marker{display:none}
+.ep summary p{margin:.25rem 0 0;color:var(--muted);font-size:1.05rem}
+.tag{font:600 .85rem var(--head);padding:.25rem .7rem;border-radius:99px;background:var(--flood);color:#1a2a10;white-space:nowrap}
+.tag.off{background:var(--pitch);color:var(--chalk)}
+.ep .more{padding:0 0 1.5rem;display:grid;gap:.75rem}
+.ep .more a{font:600 1rem var(--head)}
+.ep[hidden]{display:none}
+
+/* about */
+.halves{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:var(--surface)}
+.halves>div{padding:2rem}
+.halves>div+div{border-left:2px dashed var(--ink)}
+.hosts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-top:3rem}
+.host{display:flex;gap:1rem;align-items:flex-start}
+.avatar{flex:none;width:64px;height:64px;border-radius:50%;background:var(--pitch);color:var(--chalk);display:grid;place-items:center;font:800 1.5rem var(--head)}
+.host p{margin:.2rem 0 0;font-size:1.05rem;color:var(--muted)}
+
+/* guest */
+.guest{background:var(--pitch-deep);color:var(--chalk)}
+.guest .grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+form{display:grid;gap:1rem}
+label{display:grid;gap:.35rem;font:600 .95rem var(--head)}
+input,textarea,select{font:400 1.05rem var(--body);padding:.7rem .9rem;border-radius:10px;border:2px solid transparent;background:var(--chalk);color:#12281C;width:100%}
+textarea{min-height:130px;resize:vertical}
+.note{font-size:.95rem;opacity:.85}
+
+/* listen */
+.listen ul{list-style:none;margin:0;padding:0;display:flex;gap:.75rem;flex-wrap:wrap}
+.listen .btn{border-color:var(--pitch);color:var(--ink)}
+.listen .btn:hover{background:var(--pitch);color:var(--chalk)}
+
+footer{background:var(--pitch-deep);color:var(--chalk);padding:2.5rem 0}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer p{margin:0;opacity:.85}
+footer a{font:600 .95rem var(--head)}
+
+.skip{position:absolute;left:-999px;top:0;background:var(--flood);color:#1a2a10;padding:.6rem 1rem;z-index:50;font:600 1rem var(--head)}
+.skip:focus{left:.5rem;top:.5rem}
+.search{width:100%;max-width:420px;margin-bottom:1rem;border:2px solid var(--pitch);background:var(--surface);color:var(--ink);border-radius:99px;padding:.7rem 1.1rem}
+.pl{font:600 .95rem var(--head);border:0;border-radius:99px;padding:.55rem 1.1rem;background:var(--pitch);color:var(--chalk);cursor:pointer;justify-self:start}
+.empty{color:var(--muted);padding:1rem 0}
+.recent{margin-top:2rem}.recent h3{margin-bottom:.5rem}.recent button{font:600 .95rem var(--head);margin:0 .5rem .5rem 0;padding:.5rem 1rem;border-radius:99px;border:2px solid var(--pitch);background:transparent;color:var(--ink);cursor:pointer}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--pitch-deep);color:var(--chalk);padding:.7rem 1.25rem calc(.7rem + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;border-top:3px solid var(--flood)}
+.bar[hidden]{display:none}
+.bar b{font:600 1rem var(--head);flex:1 1 200px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar input[type=range]{flex:2 1 160px;padding:0;accent-color:var(--flood)}
+.bar button{font:600 .9rem var(--head);border:2px solid currentColor;border-radius:99px;background:transparent;color:inherit;padding:.4rem .8rem;cursor:pointer}
+.bar #bplay{background:var(--flood);border-color:var(--flood);color:#1a2a10}
+.bar small{opacity:.85;white-space:nowrap}
+body.hasbar{padding-bottom:110px}
+footer nav{display:flex;gap:1rem;flex-wrap:wrap}
+@media (max-width:760px){
+  .hero .wrap,.guest .grid,.halves{grid-template-columns:1fr}
+  .halves>div+div{border-left:0;border-top:2px dashed var(--ink)}
+  .ep details summary{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{header,.hero svg,.chips,.guest form{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#episodes">Skip to episodes</a>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top">1Stone show</a>
+    <nav aria-label="Main">
+      <a href="#top">Home</a>
+      <a href="#episodes">Episodes</a>
+      <a href="#about">About</a>
+      <a href="#guest">Be a guest</a>
+      <a href="#listen">Listen</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <svg class="lines" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#F4F8F1" stroke-width="3">
+      <rect x="30" y="30" width="1140" height="540"/>
+      <line x1="600" y1="30" x2="600" y2="570"/>
+      <circle cx="600" cy="300" r="90"/>
+      <rect x="30" y="170" width="170" height="260"/>
+      <rect x="1000" y="170" width="170" height="260"/>
+      <path d="M200 250a60 60 0 0 1 0 100M1000 250a60 60 0 0 0 0 100"/>
+    </svg>
+    <div class="wrap">
+      <div>
+        <h1>1Stone show</h1>
+        <p class="lede">Conversations about soccer, social life, cultures, music and the people who make both worth showing up for.</p>
+        <div class="actions">
+          <a class="btn primary" href="#listen">Listen now</a>
+          <a class="btn" href="#guest">Be a guest</a>
+          <button class="btn" id="share" type="button">Share the show</button>
+        </div>
+      </div>
+      <a class="circle" href="#episodes" aria-label="Jump to the latest episode">
+        <span><span class="tri"></span><b>Play the latest episode</b><small>New conversations every week</small></span>
+      </a>
+    </div>
+  </div>
+
+  <section id="episodes">
+    <div class="wrap">
+      <h2>Latest episodes</h2>
+      <input class="search" id="q" type="search" placeholder="Search episodes or guests" aria-label="Search episodes">
+      <div class="chips" role="group" aria-label="Filter episodes">
+        <button class="chip" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" data-f="on" aria-pressed="false">On the pitch</button>
+        <button class="chip" data-f="off" aria-pressed="false">Off the pitch</button>
+      </div>
+      <ul class="episodes" id="eplist"></ul>
+      <p class="empty" id="none" hidden>No episodes match your search.</p>
+      <div class="recent" id="recent" hidden><h3>Recently played</h3><div id="recentlist"></div></div>
+    </div>
+  </section>
+
+  <section id="about" style="background:var(--surface)">
+    <div class="wrap">
+      <h2>Two halves of one show</h2>
+      <div class="halves">
+        <div>
+          <h3>On the pitch</h3>
+          <p>Matches, players, tactics, and the arguments that carry on long after the final whistle.</p>
+        </div>
+        <div>
+          <h3>Off the pitch</h3>
+          <p>Friendships, family, work, and the way the game shapes how we spend time with each other.</p>
+        </div>
+      </div>
+      <div class="hosts">
+        <div class="host"><div class="avatar" aria-hidden="true">1</div><div><h3>The host</h3><p>Opens every episode with one question and lets the guest take it wherever it goes.</p></div></div>
+        <div class="host"><div class="avatar" aria-hidden="true">S</div><div><h3>The guests</h3><p>Supporters, coaches, designers, musicians and neighbors, from anywhere the game is played.</p></div></div>
+        <div class="host"><div class="avatar" aria-hidden="true">W</div><div><h3>Every week</h3><p>One new conversation, usually 45 to 60 minutes, on every listening platform.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guest" class="guest">
+    <div class="wrap grid">
+      <div>
+        <h2>Come on, join the show</h2>
+        <p>Suggest a topic, tell us who you are and what you would like to talk about. You don’t need to be a player or a pundit, only someone with a story.</p>
+        <p class="note">Sending opens your email app with your message ready to go.</p>
+      </div>
+      <form id="gform">
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Your email<input type="email" name="email" required autocomplete="email"></label>
+        <label>Topic
+          <select name="topic">
+            <option>On the pitch</option>
+            <option>Off the pitch</option>
+            <option>Music and culture</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label>What would you like to talk about?<textarea name="msg" required></textarea></label>
+        <button class="btn primary" type="submit">Email the show</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="listen" class="listen">
+    <div class="wrap">
+      <h2>Where to listen</h2>
+      <ul>
+        <li><a class="btn" href="https://open.spotify.com/" rel="noopener">Spotify</a></li>
+        <li><a class="btn" href="https://podcasts.apple.com/" rel="noopener">Apple Podcasts</a></li>
+        <li><a class="btn" href="https://www.youtube.com/" rel="noopener">YouTube</a></li>
+      </ul>
+      <p class="sub" style="margin-top:1.25rem">Replace these three links with the show’s own pages once they are live.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p><strong>1Stone show</strong></p>
+      <p>Soccer, social life, and the people in both.</p>
+    </div>
+    <nav aria-label="Footer"><a href="mailto:hello@1stoneshow.example">Help and contact</a><a href="#listen">Where to listen</a><a href="#top">Back to top</a></nav>
+  </div>
+</footer>
+
+<div class="bar" id="bar" hidden role="region" aria-label="Player">
+  <b id="bt"></b>
+  <button id="bback" type="button" aria-label="Back 15 seconds">-15</button>
+  <button id="bplay" type="button">Pause</button>
+  <button id="bfwd" type="button" aria-label="Forward 30 seconds">+30</button>
+  <input id="bp" type="range" min="0" value="0" aria-label="Playback progress">
+  <small id="btime"></small>
+  <button id="bspd" type="button" aria-label="Change playback speed">1x</button>
+  <button id="bclose" type="button" aria-label="Close player">Close</button>
+</div>
+<script>
+const EPISODES=[
+ {t:"The group chat after a derby",g:"Amara, a supporters’ group organizer",m:52,k:"off",d:"How a match-day group chat turns strangers into a family, and what happens to it after a loss."},
+ {t:"Making friends in a new city through a Sunday league",g:"Tunde, a goalkeeper and community coach",m:47,k:"off",d:"Moving somewhere new, signing up for a pickup team, and finding your people by the third week."},
+ {t:"Kit design, club identity, and why we care about badges",g:"Lina, a graphic designer",m:58,k:"on",d:"What makes a shirt feel like a club, and why a redesigned badge can start a fight."},
+ {t:"The 90 minutes before kickoff",g:"Open conversation",m:44,k:"on",d:"Rituals, routines and superstitions fans swear by before the first whistle."},
+ {t:"Songs from the stands",g:"Open conversation",m:50,k:"off",d:"Where chants come from, who writes them, and how music holds a crowd together."},
+ {t:"Playing for fun after thirty",g:"Open conversation",m:41,k:"on",d:"Bad knees, good company, and why the weekly game outlasts every fitness plan."}
+];
+const list=document.getElementById('eplist');
+list.innerHTML=EPISODES.map((e,i)=>`<li class="ep" data-k="${e.k}" data-s="${(e.t+' '+e.g+' '+e.d).toLowerCase()}"><details><summary><div><h3>${e.t}</h3><p>With ${e.g}. ${e.m} minutes.</p></div><span class="tag ${e.k==='off'?'off':''}">${e.k==='off'?'Off the pitch':'On the pitch'}</span></summary><div class="more"><p>${e.d}</p><button class="pl" type="button" data-i="${i}">Play episode</button><a href="#listen">Find where to listen</a></div></details></li>`).join('');
+let F='all';const $=s=>document.querySelector(s);
+function apply(){const q=$('#q').value.trim().toLowerCase();let n=0;list.querySelectorAll('.ep').forEach(li=>{const ok=(F==='all'||li.dataset.k===F)&&li.dataset.s.includes(q);li.hidden=!ok;if(ok)n++});$('#none').hidden=n>0}
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));F=c.dataset.f;apply()}));
+$('#q').addEventListener('input',apply);
+/* Demo player: simulates progress. Replace with an <audio> element and real file URLs. */
+const bar=$('#bar'),SP=[1,1.25,1.5,2];let cur=-1,pos=0,on=false,spd=1,tm;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function draw(){const e=EPISODES[cur],d=e.m*60;$('#bt').textContent=e.t;$('#bp').max=d;$('#bp').value=pos;$('#btime').textContent=fmt(pos)+' / '+fmt(d);$('#bplay').textContent=on?'Pause':'Play';$('#bspd').textContent=spd+'x'}
+function tick(){clearInterval(tm);if(on)tm=setInterval(()=>{const d=EPISODES[cur].m*60;pos=Math.min(pos+spd,d);if(pos>=d)on=false;draw();if(!on)clearInterval(tm)},1000)}
+function recent(i){let r=[];try{r=JSON.parse(localStorage.getItem('1stone-recent')||'[]')}catch(e){}r=[i,...r.filter(x=>x!==i)].slice(0,3);try{localStorage.setItem('1stone-recent',JSON.stringify(r))}catch(e){}showRecent(r)}
+function showRecent(r){if(!r){r=[];try{r=JSON.parse(localStorage.getItem('1stone-recent')||'[]')}catch(e){}}r=r.filter(i=>EPISODES[i]);$('#recent').hidden=!r.length;$('#recentlist').innerHTML=r.map(i=>`<button type="button" data-i="${i}">${EPISODES[i].t}</button>`).join('')}
+function play(i){cur=i;pos=0;on=true;bar.hidden=false;document.body.classList.add('hasbar');draw();tick();recent(i)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-i]');if(b)play(+b.dataset.i)});
+$('#bplay').onclick=()=>{on=!on;draw();tick()};
+$('#bback').onclick=()=>{pos=Math.max(0,pos-15);draw()};
+$('#bfwd').onclick=()=>{pos=Math.min(EPISODES[cur].m*60,pos+30);draw()};
+$('#bspd').onclick=()=>{spd=SP[(SP.indexOf(spd)+1)%SP.length];draw();tick()};
+$('#bp').oninput=e=>{pos=+e.target.value;draw()};
+$('#bclose').onclick=()=>{on=false;clearInterval(tm);bar.hidden=true;document.body.classList.remove('hasbar')};
+showRecent();
+$('#share').addEventListener('click',async()=>{const d={title:document.title,url:location.href};try{if(navigator.share){await navigator.share(d)}else{await navigator.clipboard.writeText(d.url);$('#share').textContent='Link copied'}}catch(e){}});
+document.getElementById('gform').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const f=new FormData(ev.target);
+  const body=`Name: ${f.get('name')}\nEmail: ${f.get('email')}\nTopic: ${f.get('topic')}\n\n${f.get('msg')}`;
+  location.href='mailto:hello@1stoneshow.example?subject='+encodeURIComponent('Guest pitch: '+f.get('topic'))+'&body='+encodeURIComponent(body);
+});
+</script>
+</body>
+</html>

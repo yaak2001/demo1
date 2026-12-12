@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1stone show: soccer, social life, and the people in both</title>
+<meta name="description" content="A podcast of conversations and interviews about soccer and social life.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque
+:wght@600;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+
+<style>
+:root {
+  --turf: #1f4d3a;
+  --turf-stripe: #235640;
+  --chalk: #f4f3ea;
+  --chalk-soft: rgba(244, 243, 234, 0.55);
+  --card: #f4f3ea;
+  --card-ink: #12261c;
+  --flag: #f2c230;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "Newsreader", Georgia, "Times New Roman", serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --turf: #123226;
+    --turf-stripe: #153a2b;
+    --card: #e9e8dd;
+  }
+}
+:root[data-theme="dark"] {
+  --turf: #123226;
+  --turf-stripe: #153a2b;
+  --card: #e9e8dd;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+*, *::before, *::after { box-sizing: inherit; }
+body {
+  margin: 0;
+  color: var(--chalk);
+  font-family: var(--body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  background-color: var(--turf);
+  background-image: repeating-linear-gradient(90deg, var(--turf) 0 96px, var(--turf-stripe) 96px 192px);
+}
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--flag); outline-offset: 3px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+
+header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1.5rem; padding-bottom: 1.5rem; flex-wrap: wrap; }
+.mark { font-family: var(--display); font-weight: 800; font-size: 1.35rem; text-decoration: none; letter-spacing: -0.01em; }
+nav { display: flex; gap: 1.5rem; font-family: var(--display); font-weight: 600; font-size: 1rem; }
+nav a { text-decoration: none; padding: 0.25rem 0; border-bottom: 2px solid transparent; }
+nav a:hover { border-bottom-color: var(--flag); }
+
+/* Hero: the centre circle is the play button */
+.hero { position: relative; border-top: 2px solid var(--chalk-soft); overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: center; padding-top: 4rem; padding-bottom: 4.5rem; }
+.hero::after { content: ""; position: absolute; top: 0; bottom: 0; right: calc(50% - 520px + 24px + 11%); width: 2px; background: var(--chalk-soft); }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(3.5rem, 11vw, 8rem); line-height: 0.9; letter-spacing: -0.04em; margin: 0 0 1.5rem; }
+.lede { max-width: 32ch; font-size: 1.5rem; line-height: 1.35; margin: 0 0 2rem; }
+.actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn { font-family: var(--display); font-weight: 600; text-decoration: none; padding: 0.8rem 1.4rem; border: 2px solid var(--chalk); border-radius: 999px; }
+.btn.primary { background: var(--flag); border-color: var(--flag); color: #1a1a10; }
+.btn:hover { background: var(--chalk); color: var(--card-ink); border-color: var(--chalk); }
+.circle { position: relative; z-index: 1; justify-self: center; width: min(320px, 70vw); aspect-ratio: 1; border: 3px solid var(--chalk); border-radius: 50%; display: grid; place-items: center; text-align: center; text-decoration: none; background: var(--turf); transition: background 0.2s, color 0.2s; }
+.circle:hover { background: var(--chalk); color: var(--card-ink); }
+.circle span { font-family: var(--display); font-weight: 800; font-size: 1.6rem; line-height: 1.15; padding: 0 2rem; }
+.circle small { display: block; font-family: var(--body); font-weight: 400; font-size: 1rem; margin-top: 0.5rem; opacity: 0.8; }
+
+section { border-top: 2px solid var(--chalk-soft); padding: 4rem 0; }
+h2 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 2rem; }
+
+.episodes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.ep { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; background: var(--card); color: var(--card-ink); padding: 1.25rem 1.5rem; border-radius: 6px; }
+.ep h3 { font-family: var(--display); font-weight: 600; font-size: 1.3rem; line-height: 1.2; margin: 0 0 0.35rem; }
+.ep p { margin: 0; font-size: 1rem; opacity: 0.8; }
+.play { font-family: var(--display); font-weight: 600; text-decoration: none; background: var(--card-ink); color: var(--chalk); padding: 0.6rem 1.1rem; border-radius: 999px; white-space: nowrap; }
+.play:hover { background: var(--flag); color: #1a1a10; }
+
+.halves { display: grid; grid-template-columns: 1fr 1fr; }
+.halves > div { padding: 0 2rem 0 0; }
+.halves > div + div { padding: 0 0 0 2rem; border-left: 2px solid var(--chalk-soft); }
+.halves h3 { font-family: var(--display); font-weight: 800; font-size: 1.6rem; margin: 0 0 0.75rem; }
+.halves p { max-width: 38ch; margin: 0; }
+
+.guest p { max-width: 46ch; margin: 0 0 1.5rem; }
+.listen ul { list-style: none; display: flex; gap: 1rem; flex-wrap: wrap; margin: 0; padding: 0; }
+
+footer { border-top: 2px solid var(--chalk-soft); padding: 2rem 0 2.5rem; font-size: 1rem; }
+footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+footer p { margin: 0; }
+
+@media (max-width: 760px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-top: 2.5rem; padding-bottom: 3rem; }
+  .hero::after { display: none; }
+  .halves { grid-template-columns: 1fr; gap: 2rem; }
+  .halves > div, .halves > div + div { padding: 0; border-left: 0; }
+  .halves > div + div { border-top: 2px solid var(--chalk-soft); padding-top: 2rem; }
+  .ep { grid-template-columns: 1fr; }
+  .play { justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .circle { transition: none; }
+}
+
+/* Log in button, members strip, and dialog */
+nav { align-items: center; }
+nav a.btn.login { padding: 0.45rem 1.1rem; border-color: var(--flag); color: var(--flag); border-bottom-width: 2px; }
+nav a.btn.login:hover { background: var(--flag); color: #1a1a10; border-color: var(--flag); }
+
+.members p { max-width: 40ch; margin: 0 0 1.5rem; }
+
+.modal { position: fixed; inset: 0; z-index: 10; display: none; place-items: center; padding: 1.5rem; padding-top: calc(1.5rem + env(safe-area-inset-top, 0px)); padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); background: rgba(8, 20, 14, 0.82); overflow-y: auto; }
+.modal:target { display: grid; }
+.modal-bg { position: absolute; inset: 0; cursor: default; }
+.login-card { position: relative; width: min(420px, 100%); background: var(--card); color: var(--card-ink); padding: 2.25rem 2rem 2rem; border-radius: 6px; outline: 2px solid var(--card-ink); outline-offset: -10px; }
+.login-card h2 { font-size: 2rem; margin: 0 0 0.25rem; }
+.login-sub { margin: 0 0 1.5rem; opacity: 0.8; }
+.close { position: absolute; top: 1.1rem; right: 1.4rem; font-family: var(--display); font-weight: 600; font-size: 0.95rem; }
+.login-card label { display: block; font-family: var(--display); font-weight: 600; font-size: 0.95rem; margin: 0 0 0.35rem; }
+.login-card input { width: 100%; font: inherit; font-size: 1.05rem; color: var(--card-ink); background: #fff; border: 2px solid var(--card-ink); border-radius: 6px; padding: 0.7rem 0.8rem; margin: 0 0 1.1rem; }
+.login-card input:focus-visible { outline: 3px solid var(--flag); outline-offset: 2px; }
+.login-card button.btn { width: 100%; font: inherit; font-family: var(--display); font-weight: 600; cursor: pointer; margin-top: 0.25rem; }
+.login-card .btn.primary { border-color: var(--card-ink); }
+.login-links { margin: 1rem 0 0; font-size: 1rem; text-align: center; }
+</style>
+
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top">1stone show</a>
+    <nav aria-label="Main">
+       <a href="home">Home</a>
+      <a href="#episodes">Episodes</a>
+      <a href="#about">About</a>
+      <a href="#guest">Be a guest</a>
+      <a class="btn login" href="#login">Log in</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>1stone show</h1>
+        <p class="lede">Conversations about soccer, social life, and the people
+           who make both worth showing up for.</p>
+        <div class="actions">
+          <a class="btn primary" href="#listen">Listen now</a>
+          <a class="btn" href="#guest">Be a guest</a>
+        </div>
+      </div>
+      <a class="circle" href="#episodes" aria-label="Jump to the latest episode">
+        <span>Play the latest episode<small>New conversations every week</small></span>
+      </a>
+    </div>
+  </div>
+
+  <section id="episodes">
+    <div class="wrap">
+      <h2>Latest episodes</h2>
+      <ul class="episodes">
+        <li class="ep">
+          <div>
+            <h3>The group chat after a derby</h3>
+            <p>With Amara, a supporters’ group organizer. 52 minutes.</p>
+          </div>
+          <a class="play" href="#listen">Play episode</a>
+        </li>
+        <li class="ep">
+          <div>
+            <h3>Making friends in a new city through a Sunday league</h3>
+            <p>With Tunde, a goalkeeper and community coach. 47 minutes.</p>
+          </div>
+          <a class="play" href="#listen">Play episode</a>
+        </li>
+        <li class="ep">
+          <div>
+            <h3>Kit design, club identity, and why we care about badges</h3>
+            <p>With Lina, a graphic designer. 58 minutes.</p>
+          </div>
+          <a class="play" href="#listen">Play episode</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="members" class="members">
+    <div class="wrap">
+      <h2>Part of the 1stone crowd?</h2>
+      <p>Log in to your account to pick up where you left off.</p>
+      <a class="btn primary" href="#login">Log in</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>Two halves of one show</h2>
+      <div class="halves">
+        <div>
+          <h3>On the pitch</h3>
+          <p>Matches, players, tactics, and the arguments that carry on long after the final whistle.</p>
+        </div>
+        <div>
+          <h3>Off the pitch</h3>
+          <p>Friendships, family, work, and the way the game shapes how we spend time with each other.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guest" class="guest">
+    <div class="wrap">
+      <h2>Come on join the show</h2>
+      <p>suggest the topic, tell us who you are and what you would like to talk about.</p>
+      <a class="btn primary" href="mailto:hello@1stoneshow.example">Email the show</a>
+    </div>
+  </section>
+
+  <section id="listen" class="listen">
+    <div class="wrap">
+      <h2>Where to listen</h2>
+      <ul>
+        <li><a class="btn" href="#listen">Spotify</a></li>
+        <li><a class="btn" href="#listen">Apple Podcasts</a></li>
+        <li><a class="btn" href="#listen">YouTube</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="login" role="dialog" aria-modal="true" aria-labelledby="login-title">
+  <a class="modal-bg" href="#top" aria-label="Close log in"></a>
+  <div class="login-card">
+    <a class="close" href="#top">Close</a>
+    <h2 id="login-title">Welcome back</h2>
+    <p class="login-sub"><b>Log in to the 1Stone show.</B></p>
+    <form action="#" method="post">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button class="btn primary" type="submit">Log in</button>
+    </form>
+    <p class="login-links"><a href="#login">Forgot your password?</a></p>
+    <p class="login-links">New here? <a href="#login">Create an account</a></p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>1stone show</p>
+    <p>Soccer, social life, and the people in both.</p>
+  </div>
+</footer>
+
+</body>
+</html>
